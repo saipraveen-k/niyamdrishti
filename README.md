@@ -1,5 +1,7 @@
 # NiyamDrishti
 
+![Demo](docs/demo.gif)
+
 **Understand policy changes. Discover opportunities. Take the right next step.**
 
 ![Next.js](https://img.shields.io/badge/Next.js-16.4.6-black?logo=next.js)
