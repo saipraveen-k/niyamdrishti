@@ -102,7 +102,7 @@ export default function LandingPage() {
       </section>
 
       {/* Features */}
-      <section className="py-24 px-4 bg-slate-50 dark:bg-slate-950">
+      <section id="about" className="scroll-mt-16 py-24 px-4 bg-slate-50 dark:bg-slate-950">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">
@@ -155,7 +155,7 @@ export default function LandingPage() {
             <span>NiyamDrishti — Policy Intelligence for Students</span>
           </div>
           <div className="flex gap-6">
-            <Link href="/about" className="hover:text-slate-700 dark:hover:text-slate-300">About</Link>
+            <Link href="/#about" className="hover:text-slate-700 dark:hover:text-slate-300">About</Link>
             <Link href="/privacy" className="hover:text-slate-700 dark:hover:text-slate-300">Privacy</Link>
             <Link href="/terms" className="hover:text-slate-700 dark:hover:text-slate-300">Terms</Link>
           </div>

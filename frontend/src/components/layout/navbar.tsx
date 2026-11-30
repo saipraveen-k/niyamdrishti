@@ -29,7 +29,7 @@ export function Navbar() {
             <Link href="/changelens" className="text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
               ChangeLens
             </Link>
-            <Link href="/about" className="text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+            <Link href="/#about" className="text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
               About
             </Link>
           </nav>
@@ -77,7 +77,7 @@ export function Navbar() {
           <div className="md:hidden border-t border-slate-200 dark:border-slate-800 py-4 space-y-2">
             <Link href="/schemes" className="block px-2 py-2 text-sm rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => setMenuOpen(false)}>Schemes</Link>
             <Link href="/changelens" className="block px-2 py-2 text-sm rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => setMenuOpen(false)}>ChangeLens</Link>
-            <Link href="/about" className="block px-2 py-2 text-sm rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => setMenuOpen(false)}>About</Link>
+            <Link href="/#about" className="block px-2 py-2 text-sm rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => setMenuOpen(false)}>About</Link>
           </div>
         )}
       </div>
