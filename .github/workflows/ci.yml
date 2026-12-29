@@ -16,7 +16,7 @@ jobs:
         working-directory: backend
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -25,7 +25,7 @@ jobs:
           cache: pip
 
       - name: Install dependencies
-        run: pip install -r requirements.txt aiosqlite
+        run: pip install -r requirements.txt
 
       - name: Run pytest (unit tests only — no DB)
         env:
@@ -57,10 +57,10 @@ jobs:
         working-directory: frontend
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Node.js 20
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "20"
           cache: npm
@@ -79,17 +79,16 @@ jobs:
           NEXT_PUBLIC_SUPABASE_ANON_KEY: test-anon-key
         run: npm run build
 
-  # ── Security scan (optional, runs on main only) ────────────────────────────
+  # ── Security scan  ────────────────────────────
   security-scan:
     name: Security — pip-audit
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
     defaults:
       run:
         working-directory: backend
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v5
         with:
@@ -100,4 +99,6 @@ jobs:
         run: pip install pip-audit
 
       - name: Audit dependencies
-        run: pip-audit -r requirements.txt --ignore-vuln GHSA-wfm5-x5h8-xm93
+        # CVE-2026-137940: Pillow has no fixed release yet. It needs ImageMath division,
+        # which this app never uses. Drop the flag once Pillow ships a fix.
+        run: pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940

@@ -24,7 +24,7 @@ flowchart LR
     end
 
     subgraph J3["security-scan"]
-        J3A["pip install pip-audit"] --> J3B["pip-audit -r requirements.txt --ignore-vuln GHSA-wfm5-x5h8-xm93"]
+        J3A["pip install pip-audit"] --> J3B["pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940"]
     end
 ```
 

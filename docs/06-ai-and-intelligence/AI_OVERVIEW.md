@@ -28,7 +28,7 @@ flowchart LR
 | `ai_provider` | `"openai"` (`openai \| anthropic`) | Only `OpenAIProvider` class is implemented |
 | `openai_model` | `"gpt-4o-mini"` | Used by `OpenAIProvider.chat()` and `translate()` |
 | `openai_extraction_model` | `"gpt-4o"` | Used by `OpenAIProvider.extract_structured()` |
-| `anthropic_model` / `anthropic_extraction_model` | `claude-3-5-haiku-20241022` / `claude-3-5-sonnet-20241022` | Configured in `Settings`, `anthropic` SDK in `requirements.txt`, **provider class not yet implemented** |
+| `anthropic_model` / `anthropic_extraction_model` | `claude-haiku-5-5` / `claude-sonnet-5-6` | Configured in `Settings`, `anthropic` SDK in `requirements.txt`, **provider class not yet implemented** |
 
 ---
 

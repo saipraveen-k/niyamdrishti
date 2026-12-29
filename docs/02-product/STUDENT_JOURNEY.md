@@ -35,7 +35,7 @@ journey
 ## 3. Step-by-Step Workflow
 
 1. **Account Creation (`/register` or `/login`)**:
-   - The student signs up via Supabase Auth (`supabase.auth.signUp`) with `full_name` and `app_role: "student"` in `user_metadata`, or signs in via Google OAuth (`/auth/callback`).
+   - The student signs up via Supabase Auth (`supabase.auth.signUp`) with `full_name` in `user_metadata`, or signs in via Google OAuth (`/auth/callback`).
 2. **Dashboard Landing (`/dashboard`)**:
    - Displays quick-action cards (`Discover Schemes`, `ChangeLens`, `My Eligibility`, `LifeMap`), profile completion prompt, and notification summary.
 3. **Profile Setup (`/settings/profile`)**:

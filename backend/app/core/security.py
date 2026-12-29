@@ -31,7 +31,7 @@ class AuthUser:
         self.user_id = user_id
         self.email = email
         self.role = role  # Supabase role (authenticated, anon, service_role)
-        self.app_role = app_role  # NiyamDrishti role from user_metadata
+        self.app_role = app_role  # NiyamDrishti role from app_metadata
 
 
 async def verify_supabase_token(token: str) -> dict:
@@ -74,7 +74,8 @@ async def get_current_user(
     token = credentials.credentials
     user_data = await verify_supabase_token(token)
 
-    app_role = (user_data.get("user_metadata") or {}).get("app_role", "student")
+    # Only app_metadata is trusted: users can edit their own user_metadata.
+    app_role = (user_data.get("app_metadata") or {}).get("app_role", "student")
 
     return AuthUser(
         user_id=user_data["id"],
