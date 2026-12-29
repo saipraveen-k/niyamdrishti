@@ -35,7 +35,7 @@ This page lists the exact packages, versions, and tools verified directly from `
 | **Security & Auth** | `python-multipart`, `cryptography` | `0.0.37`, `51.0.1` | Multipart uploads & crypto primitives |
 | **Logging** | `structlog` | `26.1.0` | JSON / console structured logging |
 | **Document & OCR** | `PyMuPDF`, `pytesseract`, `Pillow`, `python-docx`, `beautifulsoup4`, `lxml` | `2.3`, `0.3.13`, `13.0.0`, `1.2.0`, `4.15.0`, `6.2.1` | PDF, DOCX, and image text extraction |
-| **AI Providers** | `openai`, `anthropic`, `tiktoken` | `3.76.1`, `2.25.0`, `0.14.0` | `OpenAIProvider` active; `anthropic` not yet wired |
+| **AI Providers** | `openai`, `anthropic`, `tiktoken` | `3.76.1`, `2.25.0`, `0.14.0` | `OpenAIProvider` by default; `AnthropicProvider` available through the AI provider setting |
 | **Concurrency** | `asyncio-throttle` | `1.0.2` | Declared for background job throttling |
 | **Testing** | `pytest`, `pytest-asyncio`, `pytest-cov`, `anyio` | `9.2.0`, `1.5.0`, `7.1.0`, `4.16.0` | Unit & API test runner |
 

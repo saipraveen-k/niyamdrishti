@@ -136,7 +136,7 @@ flowchart TD
 | **Frontend** | Next.js `16.4.6`, React `19.3.0`, TypeScript `^5`, Tailwind CSS `4.3.3`, `@supabase/ssr`, `@supabase/supabase-js`, `axios`, `zod`, `react-hook-form`, `lucide-react`, `recharts`, `framer-motion` |
 | **Backend** | Python `3.10+` (`3.11` in Docker/CI), FastAPI `0.115.0`, Uvicorn `0.32.0`, Pydantic `2.10.0`, SQLAlchemy `2.0.36` (async), `asyncpg`, Alembic `1.14.0`, `structlog` |
 | **Document & OCR** | `PyMuPDF==1.25.0`, `pytesseract==0.3.13`, `Pillow==11.0.0`, `python-docx==1.1.2`, `beautifulsoup4==4.12.3` |
-| **AI** | `openai==1.57.0` (`gpt-4o`, `gpt-4o-mini`), `tiktoken==0.8.0` (`anthropic==0.40.0` listed in `requirements.txt`, provider not yet implemented) |
+| **AI** | `openai` (`gpt-4o`, `gpt-4o-mini`) by default, `anthropic` when `AI_PROVIDER` is set to it, `tiktoken` |
 | **Database / Auth / Hosting** | Supabase (PostgreSQL 16, Auth, Storage), Vercel (`sin1`), Render (`singapore`), Docker & GitHub Actions |
 
 ---
