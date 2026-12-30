@@ -46,7 +46,7 @@ export function useAuth(): AuthState {
     return () => subscription.unsubscribe();
   }, []);
 
-  const appRole = (user?.user_metadata?.app_role as AppRole) ?? null;
+  const appRole = user ? ((user.app_metadata?.app_role as AppRole) ?? "student") : null;
 
   const signOut = async () => {
     await supabase.auth.signOut();

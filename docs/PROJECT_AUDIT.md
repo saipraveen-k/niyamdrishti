@@ -131,7 +131,7 @@ See [API Reference](05-database-and-api/API_REFERENCE.md) for the exact endpoint
 | Area | Observation |
 |---|---|
 | **Authentication** | Delegates credential handling to Supabase Auth; backend validates Bearer JWTs remotely via `GET {SUPABASE_URL}/auth/v1/user`. |
-| **Authorization (RBAC)** | Server-side `require_roles(...)` enforces roles on admin, reviewer, and ChangeLens endpoints using `user_metadata.app_role`. |
+| **Authorization (RBAC)** | Server-side `require_roles(...)` enforces roles on admin, reviewer, and ChangeLens endpoints using `app_metadata.app_role`. |
 | **Upload Security** | `validate_upload()` verifies size (`<= 20 MB`), MIME allowlist, and magic bytes (`%PDF`, `PK\x03\x04`, JPEG, PNG, WebP), plus SHA-256 hashing. |
 | **Prompt Injection Defense** | `OpenAIProvider.extract_structured()` wraps document text in `<document>` delimiters and instructs the model to ignore embedded instructions. |
 | **Gaps Observed** | No rate limiting middleware (`LOGIN_MAX_ATTEMPTS` in `config.py` is not enforced); no Supabase SQL RLS policy files are committed in the repo; `frontend/src/lib/api-client.ts` stores `nd_access_token` in `localStorage`; `monitoring/router.py` hardcodes `"database": "connected"` rather than executing a live DB probe; `require_self_or_roles` in `security.py` is defined but unused. |

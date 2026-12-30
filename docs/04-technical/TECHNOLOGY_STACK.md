@@ -27,17 +27,17 @@ This page lists the exact packages, versions, and tools verified directly from `
 
 | Category | Package | Version | Purpose |
 |---|---|---|---|
-| **Web Framework** | `fastapi`, `uvicorn[standard]`, `starlette` | `0.115.0`, `0.32.0`, `0.41.0` | Async REST API server |
-| **Validation** | `pydantic`, `pydantic-settings`, `email-validator` | `2.10.0`, `2.6.0`, `2.2.0` | Schemas & `.env` configuration |
-| **Database & ORM** | `sqlalchemy`, `alembic`, `asyncpg`, `greenlet` | `2.0.36`, `1.14.0`, `0.30.0`, `3.1.1` | Async PostgreSQL ORM & migrations |
-| **Supabase** | `supabase` | `2.10.0` | Supabase SDK (Storage/Auth integration) |
-| **HTTP & Resilience** | `httpx`, `aiofiles`, `tenacity` | `0.28.0`, `24.1.0`, `9.0.0` | Remote token checks & async I/O |
-| **Security & Auth** | `python-jose[cryptography]`, `passlib[bcrypt]`, `python-multipart`, `cryptography` | `3.3.0`, `1.7.4`, `0.0.12`, `43.0.3` | Multipart uploads & crypto primitives |
-| **Logging** | `structlog` | `24.4.0` | JSON / console structured logging |
-| **Document & OCR** | `PyMuPDF`, `pytesseract`, `Pillow`, `python-docx`, `beautifulsoup4`, `lxml` | `1.25.0`, `0.3.13`, `11.0.0`, `1.1.2`, `4.12.3`, `5.3.0` | PDF, DOCX, and image text extraction |
-| **AI Providers** | `openai`, `anthropic`, `tiktoken` | `1.57.0`, `0.40.0`, `0.8.0` | `OpenAIProvider` active; `anthropic` not yet wired |
+| **Web Framework** | `fastapi`, `uvicorn[standard]`, `starlette` | `0.170.1`, `0.58.0`, `1.11.2` | Async REST API server |
+| **Validation** | `pydantic`, `pydantic-settings`, `email-validator` | `2.14.4`, `2.16.4`, `2.4.0` | Schemas & `.env` configuration |
+| **Database & ORM** | `sqlalchemy`, `alembic`, `asyncpg`, `greenlet` | `2.1.10`, `1.20.1`, `0.32.0`, `3.5.6` | Async PostgreSQL ORM & migrations |
+| **Supabase** | `supabase` | `2.34.3` | Supabase SDK (Storage/Auth integration) |
+| **HTTP & Resilience** | `httpx`, `aiofiles`, `tenacity` | `0.28.1`, `25.1.0`, `9.2.1` | Remote token checks & async I/O |
+| **Security & Auth** | `python-multipart`, `cryptography` | `0.0.37`, `51.0.1` | Multipart uploads & crypto primitives |
+| **Logging** | `structlog` | `26.1.0` | JSON / console structured logging |
+| **Document & OCR** | `PyMuPDF`, `pytesseract`, `Pillow`, `python-docx`, `beautifulsoup4`, `lxml` | `2.3`, `0.3.13`, `13.0.0`, `1.2.0`, `4.15.0`, `6.2.1` | PDF, DOCX, and image text extraction |
+| **AI Providers** | `openai`, `anthropic`, `tiktoken` | `3.76.1`, `2.25.0`, `0.14.0` | `OpenAIProvider` by default; `AnthropicProvider` available through the AI provider setting |
 | **Concurrency** | `asyncio-throttle` | `1.0.2` | Declared for background job throttling |
-| **Testing** | `pytest`, `pytest-asyncio`, `pytest-cov`, `anyio` | `8.3.3` (`9.2.0` in local venv), `0.24.0`, `6.0.0`, `4.7.0` | Unit & API test runner |
+| **Testing** | `pytest`, `pytest-asyncio`, `pytest-cov`, `anyio` | `9.2.0`, `1.5.0`, `7.1.0`, `4.16.0` | Unit & API test runner |
 
 ---
 

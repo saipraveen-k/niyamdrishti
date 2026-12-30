@@ -30,7 +30,6 @@ export default function RegisterPage() {
       options: {
         data: {
           full_name: fullName,
-          app_role: "student",
         },
         emailRedirectTo: `${window.location.origin}/dashboard`,
       },

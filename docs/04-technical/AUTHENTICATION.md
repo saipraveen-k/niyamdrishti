@@ -24,14 +24,14 @@ sequenceDiagram
 
     U->>FE: Sign up / Sign in (/register or /login)
     FE->>SUPA: signUp() / signInWithPassword() / signInWithOAuth('google')
-    SUPA-->>FE: Session + Access JWT (user_metadata.app_role)
+    SUPA-->>FE: Session + Access JWT (app_metadata.app_role)
     FE->>FE: useAuth() stores access_token in localStorage ('nd_access_token')
     U->>MW: Navigate to protected route (/dashboard, /admin, ...)
     MW->>SUPA: supabase.auth.getUser() via SSR cookies
     SUPA-->>MW: Verified user or null
     FE->>API: API Request + Authorization: Bearer <JWT>
     API->>SUPA: GET /auth/v1/user (apikey + Bearer token)
-    SUPA-->>API: 200 OK {id, email, role, user_metadata}
+    SUPA-->>API: 200 OK {id, email, role, app_metadata}
     API-->>FE: AuthUser constructed -> Route executes
 ```
 
@@ -43,7 +43,7 @@ sequenceDiagram
 
 - **Sign Up (`frontend/src/app/(auth)/register/page.tsx`)**:
   - Enforces minimum 8-character password client-side.
-  - Calls `supabase.auth.signUp({ email, password, options: { data: { full_name, app_role: "student" } } })`.
+  - Calls `supabase.auth.signUp({ email, password, options: { data: { full_name } } })`.
 - **Login (`frontend/src/app/(auth)/login/page.tsx`)**:
   - Email/password via `supabase.auth.signInWithPassword` and Google OAuth via `supabase.auth.signInWithOAuth`.
   - OAuth exchanges the auth code in `frontend/src/app/auth/callback/route.ts` via `supabase.auth.exchangeCodeForSession(code)`.
@@ -57,7 +57,7 @@ sequenceDiagram
 
 - `bearer_scheme = HTTPBearer(auto_error=False)` extracts the Bearer token.
 - `verify_supabase_token(token)` issues an async `httpx` GET request to `{settings.supabase_url}/auth/v1/user` with `Authorization: Bearer {token}` and `apikey: {settings.supabase_anon_key}` (`timeout=10.0`).
-- `get_current_user` returns an `AuthUser(user_id, email, role, app_role)` object (`app_role` defaults to `"student"` if missing in `user_metadata`), or raises `401 Unauthorized`.
+- `get_current_user` returns an `AuthUser(user_id, email, role, app_role)` object (`app_role` defaults to `"student"` if missing in `app_metadata`), or raises `401 Unauthorized`.
 - `get_optional_user` returns `None` instead of raising `401` on public endpoints (`GET /schemes`).
 
 ---

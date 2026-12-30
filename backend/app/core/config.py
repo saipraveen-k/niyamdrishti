@@ -41,8 +41,8 @@ class Settings(BaseSettings):
     openai_model: str = "gpt-4o-mini"
     openai_extraction_model: str = "gpt-4o"
     anthropic_api_key: Optional[str] = None
-    anthropic_model: str = "claude-3-5-haiku-20241022"
-    anthropic_extraction_model: str = "claude-3-5-sonnet-20241022"
+    anthropic_model: str = "claude-haiku-5-5"
+    anthropic_extraction_model: str = "claude-sonnet-5-6"
 
     # Document processing
     max_upload_size_bytes: int = 20 * 1024 * 1024  # 20 MB

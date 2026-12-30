@@ -49,7 +49,7 @@ export async function middleware(request: NextRequest) {
   }
 
   if (user && isAdminPath) {
-    const appRole = user.user_metadata?.app_role;
+    const appRole = user.app_metadata?.app_role;
     if (!["admin", "super_admin", "document_reviewer", "college_coordinator"].includes(appRole)) {
       return NextResponse.redirect(new URL("/dashboard", request.url));
     }

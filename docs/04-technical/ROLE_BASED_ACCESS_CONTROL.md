@@ -32,7 +32,7 @@ class AppRole(str, Enum):
 ### Backend (`backend/app/core/security.py`)
 
 - `RoleChecker(allowed_roles)` is a FastAPI dependency invoked via `require_roles(*roles)`.
-- Reads `current_user.app_role` (extracted from Supabase `user_metadata.app_role`, defaulting to `"student"`).
+- Reads `current_user.app_role` (extracted from Supabase `app_metadata.app_role`, defaulting to `"student"`).
 - Raises HTTP `403 Forbidden` if `app_role not in self.allowed_roles`.
 - Also defines `require_self_or_roles(user_id_param, *roles)` (currently unused by routers).
 
@@ -47,15 +47,22 @@ class AppRole(str, Enum):
 
 ### Frontend (`frontend/src/middleware.ts` & `sidebar.tsx`)
 
-- `middleware.ts` checks `user.user_metadata?.app_role` for `/admin`, `/reviewer`, and `/coordinator`, redirecting other roles to `/dashboard`.
+- `middleware.ts` checks `user.app_metadata?.app_role` for `/admin`, `/reviewer`, and `/coordinator`, redirecting other roles to `/dashboard`.
 - `Sidebar` filters navigation items using `item.roles`.
 
 ---
 
-## 3. Security Observation on `user_metadata`
+## 3. Assigning Roles
 
-> [!WARNING]
-> In Supabase Auth, `user_metadata` is editable by the authenticated user unless locked down or moved to `app_metadata`. Reading `app_role` solely from `user_metadata` works for hackathon prototyping, but production deployments should store authoritative roles in `app_metadata` or verify against `user_profiles.app_role` in PostgreSQL.
+Roles live in Supabase `app_metadata`, which only the service role or SQL can change. `user_metadata` is editable by the signed-in user, so it is never used for permissions. Everyone without a role is a `student`.
+
+Give a role from the Supabase SQL editor, then have the person sign in again:
+
+```sql
+update auth.users
+set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"app_role": "admin"}'::jsonb
+where email = 'person@example.com';
+```
 
 ---
 

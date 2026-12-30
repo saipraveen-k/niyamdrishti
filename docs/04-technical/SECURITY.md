@@ -19,17 +19,16 @@ NiyamDrishti incorporates multiple defensive controls—server-side JWT validati
 | **Production Docs Hiding** | `backend/app/main.py` | Sets `docs_url`, `redoc_url`, `openapi_url` to `None` when `APP_ENV == "production"` |
 | **Non-Root Container** | `backend/Dockerfile` | Creates and switches to non-root `app` user |
 | **HTTP Security Headers** | `frontend/vercel.json` | `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` |
-| **CI Dependency Audit** | `.github/workflows/ci.yml` | Runs `pip-audit -r requirements.txt` on `main` branch pushes |
+| **CI Dependency Audit** | `.github/workflows/ci.yml` | Runs `pip-audit -r requirements.txt` on every pull request and push to `main` |
 
 ---
 
 ## 2. Observed Security Gaps (Important for Production)
 
 1. **No Rate Limiting**: `config.py` defines `login_max_attempts = 5` and `login_attempt_window_minutes = 15`, but no rate-limiting middleware is implemented in FastAPI.
-2. **Authoritative Role Source**: `security.py` reads `app_role` from Supabase `user_metadata` rather than `app_metadata` or `user_profiles.app_role`.
-3. **No Committed Supabase RLS Policies**: Database tables have no SQL RLS policy scripts committed in the repository yet.
-4. **LocalStorage JWT**: Frontend `api-client.ts` reads `nd_access_token` from `localStorage` instead of HTTP-only cookies.
-5. **Known `pip-audit` Ignore**: `.github/workflows/ci.yml` passes `--ignore-vuln GHSA-wfm5-x5h8-xm93`.
+2. **No Committed Supabase RLS Policies**: Database tables have no SQL RLS policy scripts committed in the repository yet.
+3. **LocalStorage JWT**: Frontend `api-client.ts` reads `nd_access_token` from `localStorage` instead of HTTP-only cookies.
+4. **Known `pip-audit` Ignore**: `.github/workflows/ci.yml` passes `--ignore-vuln CVE-2026-137940` (Pillow `ImageMath` division, which the app never uses; no fixed release yet).
 
 ---
 

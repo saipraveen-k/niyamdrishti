@@ -9,7 +9,7 @@ Automated security testing currently consists of `pip-audit` dependency vulnerab
 ## 1. Current Security Checks
 
 - **CI Dependency Vulnerability Scan (`.github/workflows/ci.yml`)**:
-  - Runs on `refs/heads/main` via `pip-audit -r requirements.txt --ignore-vuln GHSA-wfm5-x5h8-xm93`.
+  - Runs on every pull request and on `main` via `pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940`.
 - **Upload Magic-Byte Validation (Code-Inspected, Not Unit-Tested)**:
   - `validate_upload()` in `backend/app/modules/documents/service.py` checks file size, MIME allowlist, and binary magic headers (`%PDF`, `PK\x03\x04`, JPEG, PNG, WebP).
 
